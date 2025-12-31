@@ -24,7 +24,6 @@ function closeModal() {
   document.getElementById("modal").classList.add("hidden");
 }
 
-/* AJOUT / MODIFICATION */
 function saveStudent() {
   const nom = document.getElementById("nom").value.trim();
   const prenom = document.getElementById("prenom").value.trim();
@@ -36,12 +35,10 @@ function saveStudent() {
   }
 
   if (editId) {
-    // modifier
     students = students.map((s) =>
       s.id === editId ? { ...s, nom, prenom, groupe } : s
     );
   } else {
-    // ajouter
     students.push({
       id: Date.now(),
       nom,
@@ -75,7 +72,6 @@ function editStudent(id) {
   document.getElementById("modal").classList.remove("hidden");
 }
 
-/* AFFICHAGE DES ÉTUDIANTS */
 function renderStudents() {
   const tbody = document.getElementById("studentsTable");
   tbody.innerHTML = "";
@@ -95,7 +91,6 @@ function renderStudents() {
   });
 }
 
-/* PRÉSENCE */
 function loadAttendanceList() {
   const tbody = document.getElementById("attendanceTable");
   tbody.innerHTML = "";
@@ -175,10 +170,9 @@ function submitLateMark() {
 
   const reader = new FileReader();
   reader.onload = function (e) {
-    const pdfData = e.target.result; // data URL
+    const pdfData = e.target.result;
 
     const attendanceId = Date.now();
-    // store PDF motif separately in localStorage under 'motifs'
     const motifs = JSON.parse(localStorage.getItem("motifs") || "{}");
     motifs[attendanceId] = { pdfData, pdfName: file.name };
     localStorage.setItem("motifs", JSON.stringify(motifs));
@@ -225,7 +219,6 @@ function loadHistory() {
   });
 }
 
-/* STATISTIQUES */
 function loadStats() {
   document.getElementById("stat-present").textContent = attendance.filter(
     (a) => a.status === "present"

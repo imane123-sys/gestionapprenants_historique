@@ -29,12 +29,10 @@
         outline: 2px solid rgba(124, 58, 237, 0.25);
         outline-offset: 2px;
       }
-      /* Make table rows natural width and remove forced column widths */
       table {
         border-collapse: collapse;
         width: 100%;
       }
-      /* header and row colors are handled with Tailwind utility classes */
       @media (max-width: 640px) {
         .actions {
           gap: 0.35rem;
@@ -53,7 +51,6 @@
       </h2>
       <div class="overflow-x-auto">
         <table class="min-w-full text-xs">
-          <!-- Removed fixed-width colgroup to allow natural column sizing -->
           <thead class="dark:bg-gray-300">
             <tr class="text-left">
               <th class="p-3 bg-blue-800 text-white font-semibold">Date</th>
@@ -209,9 +206,6 @@
             tr.innerHTML = dateCell + statutCell + horaireCell + motifCell;
             tbody.appendChild(tr);
           });
-
-          // Handle motif (Voir) button clicks inside the table — only valid for 'late' entries
-          // 'Voir' is implemented as a direct link (<a>) to the stored PDF when available.
         } catch (err) {
           console.error("Erreur lors du chargement depuis localStorage", err);
         }
